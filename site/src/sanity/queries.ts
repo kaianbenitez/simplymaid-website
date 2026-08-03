@@ -1,0 +1,147 @@
+import type { SanityImageSource } from "@sanity/image-url";
+import type { PortableTextBlock } from "@portabletext/react";
+import { client } from "./client";
+
+export type City = {
+  _id: string;
+  name: string;
+  slug: string;
+  state: string;
+  intro?: string;
+  heroImage?: SanityImageSource;
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
+export type Service = {
+  _id: string;
+  name: string;
+  slug: string;
+  description?: string;
+  highlights?: string[];
+  icon?: string;
+  seoTitleTemplate?: string;
+  seoDescriptionTemplate?: string;
+};
+
+export type CityServicePage = {
+  _id: string;
+  city: City;
+  service: Service;
+  overrideTitle?: string;
+  overrideIntro?: string;
+  overrideBody?: PortableTextBlock[];
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
+const CITY_PROJECTION = `{
+  _id,
+  name,
+  "slug": slug.current,
+  state,
+  intro,
+  heroImage,
+  seoTitle,
+  seoDescription
+}`;
+
+const SERVICE_PROJECTION = `{
+  _id,
+  name,
+  "slug": slug.current,
+  description,
+  highlights,
+  icon,
+  seoTitleTemplate,
+  seoDescriptionTemplate
+}`;
+
+export async function getCities(): Promise<City[]> {
+  return client.fetch(`*[_type == "city"] | order(name asc) ${CITY_PROJECTION}`);
+}
+
+export async function getCityBySlug(slug: string): Promise<City | null> {
+  return client.fetch(
+    `*[_type == "city" && slug.current == $slug][0] ${CITY_PROJECTION}`,
+    { slug }
+  );
+}
+
+export async function getServices(): Promise<Service[]> {
+  return client.fetch(
+    `*[_type == "service"] | order(name asc) ${SERVICE_PROJECTION}`
+  );
+}
+
+export async function getServiceBySlug(slug: string): Promise<Service | null> {
+  return client.fetch(
+    `*[_type == "service" && slug.current == $slug][0] ${SERVICE_PROJECTION}`,
+    { slug }
+  );
+}
+
+export type Post = {
+  _id: string;
+  title: string;
+  slug: string;
+  excerpt?: string;
+  mainImage?: SanityImageSource;
+  body?: PortableTextBlock[];
+  publishedAt?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
+const POST_PROJECTION = `{
+  _id,
+  title,
+  "slug": slug.current,
+  excerpt,
+  mainImage,
+  publishedAt,
+  seoTitle,
+  seoDescription
+}`;
+
+export async function getPosts(): Promise<Post[]> {
+  return client.fetch(
+    `*[_type == "post"] | order(publishedAt desc) ${POST_PROJECTION}`
+  );
+}
+
+export async function getPostBySlug(slug: string): Promise<Post | null> {
+  return client.fetch(
+    `*[_type == "post" && slug.current == $slug][0]{
+      _id,
+      title,
+      "slug": slug.current,
+      excerpt,
+      mainImage,
+      body,
+      publishedAt,
+      seoTitle,
+      seoDescription
+    }`,
+    { slug }
+  );
+}
+
+export async function getCityServicePage(
+  citySlug: string,
+  serviceSlug: string
+): Promise<CityServicePage | null> {
+  return client.fetch(
+    `*[_type == "cityServicePage" && city->slug.current == $citySlug && service->slug.current == $serviceSlug][0]{
+      _id,
+      "city": city-> ${CITY_PROJECTION},
+      "service": service-> ${SERVICE_PROJECTION},
+      overrideTitle,
+      overrideIntro,
+      overrideBody,
+      seoTitle,
+      seoDescription
+    }`,
+    { citySlug, serviceSlug }
+  );
+}

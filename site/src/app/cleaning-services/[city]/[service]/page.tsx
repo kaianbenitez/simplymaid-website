@@ -1,0 +1,164 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { QuoteButton } from "@/components/quote-button";
+import { TrustBar } from "@/components/trust-bar";
+import { ServiceAreaChips } from "@/components/service-area-chips";
+import { FaqAccordion } from "@/components/faq-accordion";
+import {
+  getCities,
+  getCityBySlug,
+  getServices,
+  getServiceBySlug,
+  getCityServicePage,
+} from "@/sanity/queries";
+
+export async function generateStaticParams() {
+  const [cities, services] = await Promise.all([getCities(), getServices()]);
+  return cities.flatMap((city) =>
+    services.map((service) => ({ city: city.slug, service: service.slug }))
+  );
+}
+
+type Props = { params: Promise<{ city: string; service: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { city: citySlug, service: serviceSlug } = await params;
+  const [city, service] = await Promise.all([
+    getCityBySlug(citySlug),
+    getServiceBySlug(serviceSlug),
+  ]);
+  if (!city || !service) return {};
+
+  const title =
+    service.seoTitleTemplate?.replace("{city}", city.name) ||
+    `${service.name} in ${city.name}, ${city.state} | Simply Maid`;
+  const description =
+    service.seoDescriptionTemplate?.replace("{city}", city.name) ||
+    `${service.name} in ${city.name}, ${city.state} from Simply Maid — background-checked technicians, eco-friendly products, and flexible scheduling.`;
+
+  return { title, description };
+}
+
+export default async function CityServicePage({ params }: Props) {
+  const { city: citySlug, service: serviceSlug } = await params;
+  const [city, service, override, allCities, allServices] = await Promise.all([
+    getCityBySlug(citySlug),
+    getServiceBySlug(serviceSlug),
+    getCityServicePage(citySlug, serviceSlug),
+    getCities(),
+    getServices(),
+  ]);
+
+  if (!city || !service) notFound();
+
+  const title =
+    override?.overrideTitle || `${service.name} in ${city.name}, ${city.state}`;
+  const intro =
+    override?.overrideIntro ||
+    service.description ||
+    `Enjoy reliable ${service.name.toLowerCase()} in ${city.name} from Simply Maid's background-checked, locally trained team.`;
+
+  const otherServices = allServices.filter((s) => s.slug !== service.slug);
+
+  const faqs = [
+    {
+      question: `What is included in ${service.name.toLowerCase()}?`,
+      answer: service.description || "Ask us for a full checklist tailored to your home.",
+    },
+    {
+      question: "Do I have to supply cleaning products or equipment?",
+      answer:
+        "No — our team brings everything needed, including eco-friendly options on request.",
+    },
+    {
+      question: "Are the cleaners trained and insured?",
+      answer:
+        "Yes. Every technician is background-checked, trained, and covered before their first visit.",
+    },
+  ];
+
+  return (
+    <div>
+      <section className="mx-auto max-w-6xl px-6 py-16 lg:py-24">
+        <p className="text-sm font-semibold tracking-wide text-rinse uppercase">
+          {city.name} {service.name}
+        </p>
+        <h1 className="mt-3 max-w-3xl font-display text-5xl text-ink">
+          {title}
+        </h1>
+        <p className="mt-4 max-w-2xl text-ink/70">{intro}</p>
+        <div className="mt-6">
+          <QuoteButton />
+        </div>
+      </section>
+
+      {service.highlights && service.highlights.length > 0 && (
+        <section className="bg-white">
+          <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
+            <h2 className="font-display text-3xl text-ink">
+              What&rsquo;s Included
+            </h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {service.highlights.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 rounded-xl border border-slate/15 p-4"
+                >
+                  <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-rinse" />
+                  <span className="text-sm text-ink/80">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {otherServices.length > 0 && (
+        <section className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
+          <h2 className="font-display text-3xl text-ink">
+            More Ways We Help in {city.name}
+          </h2>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {otherServices.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/cleaning-services/${city.slug}/${s.slug}`}
+                className="rounded-full border border-slate/25 bg-white px-4 py-2 text-sm font-medium text-ink/80 hover:border-rinse hover:text-rinse"
+              >
+                {s.name}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="bg-white">
+        <div className="mx-auto max-w-3xl px-6 py-16 lg:py-20">
+          <h2 className="text-center font-display text-3xl text-ink">
+            Trusted in {city.name} and Northeast Oklahoma
+          </h2>
+          <div className="mt-8">
+            <TrustBar />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-6 py-16 lg:py-20">
+        <h2 className="font-display text-3xl text-ink">FAQs</h2>
+        <div className="mt-6">
+          <FaqAccordion items={faqs} />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-20 text-center">
+        <p className="text-sm font-semibold tracking-wide text-rinse uppercase">
+          Other Service Areas
+        </p>
+        <div className="mt-6">
+          <ServiceAreaChips cities={allCities} activeSlug={city.slug} />
+        </div>
+      </section>
+    </div>
+  );
+}

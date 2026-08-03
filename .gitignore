@@ -1,0 +1,6 @@
+wp-export/
+node_modules/
+.next/
+.env*.local
+*.log
+studio/.sanity/

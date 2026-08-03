@@ -1,0 +1,53 @@
+import Image from "next/image";
+import Link from "next/link";
+import { QuoteButton } from "@/components/quote-button";
+import { MobileNav } from "@/components/mobile-nav";
+
+const NAV_LINKS = [
+  { href: "/cleaning-services", label: "Cleaning Services" },
+  { href: "/about-us", label: "About Us" },
+  { href: "/staff", label: "Our Team" },
+  { href: "/reviews", label: "Reviews" },
+  { href: "/blog", label: "Blog" },
+];
+
+export function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-50 border-b border-slate/15 bg-cloud/90 backdrop-blur">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-3">
+        <Link href="/" className="shrink-0">
+          <Image
+            src="/brand/simply-maid-logo.png"
+            alt="Simply Maid"
+            width={168}
+            height={59}
+            priority
+          />
+        </Link>
+
+        <nav className="hidden items-center gap-7 lg:flex">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm font-medium text-ink/80 transition-colors hover:text-ink"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-4">
+          <a
+            href="tel:+19187706346"
+            className="hidden text-sm font-semibold text-ink sm:block"
+          >
+            918-770-6346
+          </a>
+          <QuoteButton size="sm" />
+          <MobileNav links={NAV_LINKS} />
+        </div>
+      </div>
+    </header>
+  );
+}
