@@ -21,6 +21,7 @@ export function SiteHeader() {
             alt="Simply Maid"
             width={168}
             height={59}
+            className="w-auto"
             priority
           />
         </Link>

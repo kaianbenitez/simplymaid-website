@@ -46,7 +46,7 @@ export function SiteFooter() {
             alt="Simply Maid"
             width={160}
             height={56}
-            className="mb-4 brightness-0 invert"
+            className="mb-4 w-auto brightness-0 invert"
           />
           <p className="text-sm text-cloud/70">
             Trusted residential and commercial cleaning serving Tulsa,
