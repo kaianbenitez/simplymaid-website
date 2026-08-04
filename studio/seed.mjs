@@ -147,6 +147,64 @@ const SERVICES = [
   },
 ];
 
+const FAQS = [
+  {
+    question: "Do you give a military, police, or fire department discount?",
+    answer:
+      "Yes — we're proud to offer a 5% discount to anyone who has served or is currently serving in the military, police, or fire department. Just let us know when requesting your quote.",
+  },
+  {
+    question: "What days of the year is Simply Maid closed?",
+    answer:
+      "We're closed on New Year's Day, Memorial Day, the 4th of July, Thanksgiving Day, Black Friday, Christmas Eve, and Christmas Day. If your regular cleaning falls on one of these days, we'll move it so your home still gets cleaned that week.",
+  },
+  {
+    question: "Do I have to be home?",
+    answer:
+      "That's up to your comfort level — plenty of clients aren't home during their cleaning. If you won't be there, just let us know how our team should get in: a lockbox key, a garage code, or a door code all work. If we're unable to access your home at the scheduled time, a lockout fee may apply.",
+  },
+  {
+    question: "What form of payment does Simply Maid accept?",
+    answer:
+      "We accept check, money order, and cash, as well as all major credit cards (Visa, Mastercard, American Express, and Discover). A card must be kept on file for recurring service, and a 3.75% fee applies to card payments.",
+  },
+  {
+    question: "Do I have to provide any supplies for Simply Maid to clean?",
+    answer:
+      "No — our team brings everything needed to clean your home. We do ask that you have a vacuum on hand just in case. If you'd like us to use a specific product you provide, let us know and we'll note it on your work order.",
+  },
+  {
+    question: "Do I have to sign a contract?",
+    answer:
+      "No — we want you to stay with us because you're happy with the service, not because you're locked into a contract.",
+  },
+  {
+    question: "What is the cancellation policy?",
+    answer:
+      "As a courtesy, we ask for at least 48 hours' notice to cancel or reschedule. This gives us time to fill your spot and make sure your cleaning tech still gets the work. Cancellations with less notice may incur a $50 fee — we waive this for illness. See our Terms & Conditions for details, or call 918-770-6346 with any questions.",
+  },
+];
+
+const STAFF_MEMBERS = [
+  { name: "Stephanie", role: "Chief Shine Coordinator" },
+  { name: "Jason", role: "Chief Tech Support" },
+  { name: "Anthony", role: "General Support" },
+  { name: "DeDe E.", role: "Chaos Coordinator — Scheduler" },
+  { name: "Brittney R.", role: "Shine Coordinator — Sales" },
+  { name: "Kaian", role: "Flow Coordinator" },
+  { name: "Anita", role: "Knowledge Navigator (Trainer)" },
+  { name: "Danyell", role: "Knowledge Navigator (Trainer)" },
+  { name: "Jaelie", role: "Knowledge Navigator (Trainer)" },
+  { name: "Stephanie S.", role: "Knowledge Navigator (Trainer)" },
+  { name: "Charity", role: "Sparkle Technician" },
+  { name: "Hallie", role: "Sparkle Technician" },
+  { name: "Jeanette", role: "Sparkle Technician" },
+  { name: "Kelcee", role: "Sparkle Technician" },
+  { name: "Kori", role: "Sparkle Technician" },
+  { name: "Olivia", role: "Sparkle Technician" },
+  { name: "Shannon", role: "Sparkle Technician" },
+];
+
 async function seed() {
   console.log(`Seeding ${CITIES.length} cities...`);
   for (const city of CITIES) {
@@ -171,6 +229,30 @@ async function seed() {
       highlights: service.highlights,
     });
     console.log(`  ✓ ${service.name}`);
+  }
+
+  console.log(`Seeding ${FAQS.length} FAQs...`);
+  for (const [index, faq] of FAQS.entries()) {
+    await client.createOrReplace({
+      _id: `faq-${index}`,
+      _type: "faqItem",
+      question: faq.question,
+      answer: faq.answer,
+      order: index,
+    });
+    console.log(`  ${faq.question}`);
+  }
+
+  console.log(`Seeding ${STAFF_MEMBERS.length} staff members...`);
+  for (const [index, staffMember] of STAFF_MEMBERS.entries()) {
+    await client.createOrReplace({
+      _id: `staff-${staffMember.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
+      _type: "staffMember",
+      name: staffMember.name,
+      role: staffMember.role,
+      order: index,
+    });
+    console.log(`  ${staffMember.name}`);
   }
 
   console.log("Done.");

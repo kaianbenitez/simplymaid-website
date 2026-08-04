@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { QuoteButton } from "@/components/quote-button";
+import { urlForImage } from "@/sanity/image";
+import { getStaffMembers } from "@/sanity/queries";
 
 export const metadata: Metadata = {
   title: "Cleaning Technicians | Meet the Simply Maid Team",
@@ -8,29 +10,11 @@ export const metadata: Metadata = {
     "Meet the Simply Maid team — carefully selected, fully trained, and committed to delivering the highest standard of cleaning.",
 };
 
-const TEAM = [
-  { name: "Stephanie", role: "Chief Shine Coordinator" },
-  { name: "Jason", role: "Chief Tech Support" },
-  { name: "Anthony", role: "General Support" },
-  { name: "DeDe E.", role: "Chaos Coordinator — Scheduler" },
-  { name: "Brittney R.", role: "Shine Coordinator — Sales" },
-  { name: "Kaian", role: "Flow Coordinator" },
-  { name: "Anita", role: "Knowledge Navigator (Trainer)" },
-  { name: "Danyell", role: "Knowledge Navigator (Trainer)" },
-  { name: "Jaelie", role: "Knowledge Navigator (Trainer)" },
-  { name: "Stephanie S.", role: "Knowledge Navigator (Trainer)" },
-  { name: "Charity", role: "Sparkle Technician" },
-  { name: "Hallie", role: "Sparkle Technician" },
-  { name: "Jeanette", role: "Sparkle Technician" },
-  { name: "Kelcee", role: "Sparkle Technician" },
-  { name: "Kori", role: "Sparkle Technician" },
-  { name: "Olivia", role: "Sparkle Technician" },
-  { name: "Shannon", role: "Sparkle Technician" },
-];
-
 const AVATAR_COLORS = ["bg-rinse", "bg-fresh", "bg-sunlit"];
 
-export default function StaffPage() {
+export default async function StaffPage() {
+  const staffMembers = await getStaffMembers();
+
   return (
     <div>
       <section className="relative">
@@ -68,22 +52,40 @@ export default function StaffPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {TEAM.map((member, index) => (
-              <div
-                key={member.name}
-                className="rounded-2xl border border-slate/15 p-6 text-center"
-              >
-                <span
-                  className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full font-display text-xl text-ink/80 ${AVATAR_COLORS[index % AVATAR_COLORS.length]}`}
+          {staffMembers.length > 0 ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {staffMembers.map((member, index) => (
+                <div
+                  key={member._id}
+                  className="rounded-2xl border border-slate/15 p-6 text-center"
                 >
-                  {member.name.charAt(0)}
-                </span>
-                <h3 className="mt-4 font-medium text-ink">{member.name}</h3>
-                <p className="mt-1 text-sm text-ink/60">{member.role}</p>
-              </div>
-            ))}
-          </div>
+                  {member.photo ? (
+                    <div className="relative mx-auto h-16 w-16 overflow-hidden rounded-full">
+                      <Image
+                        src={urlForImage(member.photo).width(128).height(128).url()}
+                        alt={member.name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <span
+                      className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full font-display text-xl text-ink/80 ${AVATAR_COLORS[index % AVATAR_COLORS.length]}`}
+                    >
+                      {member.name.charAt(0)}
+                    </span>
+                  )}
+                  <h3 className="mt-4 font-medium text-ink">{member.name}</h3>
+                  <p className="mt-1 text-sm text-ink/60">{member.role}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-center text-ink/60">
+              Staff members are managed in the CMS &mdash; add team members in Sanity
+              Studio to feature them here.
+            </p>
+          )}
         </div>
       </section>
     </div>

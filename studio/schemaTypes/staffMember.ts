@@ -9,6 +9,10 @@ export const staffMember = defineType({
     defineField({ name: "role", type: "string" }),
     defineField({ name: "photo", type: "image" }),
     defineField({ name: "bio", type: "text" }),
+    defineField({ name: "order", type: "number" }),
+  ],
+  orderings: [
+    { title: "Display order", name: "orderAsc", by: [{ field: "order", direction: "asc" }] },
   ],
   preview: {
     select: { title: "name", subtitle: "role" },

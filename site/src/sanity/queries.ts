@@ -24,6 +24,22 @@ export type Service = {
   seoDescriptionTemplate?: string;
 };
 
+export type StaffMember = {
+  _id: string;
+  name: string;
+  role?: string;
+  photo?: SanityImageSource;
+  bio?: string;
+  order?: number;
+};
+
+export type FaqItem = {
+  _id: string;
+  question: string;
+  answer: string;
+  order?: number;
+};
+
 export type CityServicePage = {
   _id: string;
   city: City;
@@ -57,6 +73,22 @@ const SERVICE_PROJECTION = `{
   seoDescriptionTemplate
 }`;
 
+const STAFF_MEMBER_PROJECTION = `{
+  _id,
+  name,
+  role,
+  photo,
+  bio,
+  order
+}`;
+
+const FAQ_ITEM_PROJECTION = `{
+  _id,
+  question,
+  answer,
+  order
+}`;
+
 export async function getCities(): Promise<City[]> {
   return client.fetch(`*[_type == "city"] | order(name asc) ${CITY_PROJECTION}`);
 }
@@ -71,6 +103,18 @@ export async function getCityBySlug(slug: string): Promise<City | null> {
 export async function getServices(): Promise<Service[]> {
   return client.fetch(
     `*[_type == "service"] | order(name asc) ${SERVICE_PROJECTION}`
+  );
+}
+
+export async function getStaffMembers(): Promise<StaffMember[]> {
+  return client.fetch(
+    `*[_type == "staffMember"] | order(order asc) ${STAFF_MEMBER_PROJECTION}`
+  );
+}
+
+export async function getFaqItems(): Promise<FaqItem[]> {
+  return client.fetch(
+    `*[_type == "faqItem"] | order(order asc) ${FAQ_ITEM_PROJECTION}`
   );
 }
 

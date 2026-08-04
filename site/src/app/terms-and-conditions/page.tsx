@@ -63,10 +63,10 @@ export default function TermsAndConditionsPage() {
             Cancellations &amp; Rescheduling
           </h2>
           <p className="mt-2">
-            We ask for at least 24 hours&rsquo; notice to cancel or
-            reschedule an appointment. Cancellations with less notice, or a
-            missed appointment due to lack of access, may result in a
-            cancellation fee of up to 50% of the service cost.
+            As a courtesy, we ask for at least 48 hours&rsquo; notice to
+            cancel or reschedule an appointment. Cancellations with less
+            notice, or a missed appointment due to lack of access, may
+            result in a $50 cancellation fee. We waive this fee for illness.
           </p>
         </section>
         <section>

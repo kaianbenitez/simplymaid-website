@@ -33,11 +33,10 @@ export default function ReschedulePage() {
             Fees for Late Changes and Cancellations
           </h2>
           <p className="mt-2 text-sm text-ink/70">
-            We ask for at least 24 hours&rsquo; notice for any reschedule or
-            cancellation. Changes made with less notice, or a missed
-            appointment due to lack of access, may incur a late
-            cancellation fee to cover the cleaning technicians&rsquo; lost
-            wages.
+            As a courtesy, we ask for at least 48 hours&rsquo; notice for any
+            reschedule or cancellation. Changes made with less notice, or a
+            missed appointment due to lack of access, may incur a $50 late
+            cancellation fee. We waive this fee for illness.
           </p>
         </div>
         <div>

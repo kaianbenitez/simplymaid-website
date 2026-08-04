@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { QuoteButton } from "@/components/quote-button";
 import { FaqAccordion } from "@/components/faq-accordion";
+import { getFaqItems } from "@/sanity/queries";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions | Simply Maid Cleaning",
@@ -8,47 +9,9 @@ export const metadata: Metadata = {
     "Answers to common questions about Simply Maid's cleaning services, scheduling, payment, and policies.",
 };
 
-// NOTE: original answer copy on these accordion items wasn't publicly visible
-// (collapsed on the live site) — these are best-effort drafts grounded in
-// other real pages (Reschedule, Terms & Conditions). Review before launch.
-const FAQS = [
-  {
-    question: "Do you give a military, police, or fire department discount?",
-    answer:
-      "Yes — let us know your affiliation when requesting a quote and we'll apply the applicable discount.",
-  },
-  {
-    question: "What days of the year is Simply Maid closed?",
-    answer:
-      "We're closed Saturdays and Sundays, plus major holidays. Reach out and we'll help schedule around any closures.",
-  },
-  {
-    question: "Do I have to be home?",
-    answer:
-      "Not necessarily — many clients provide secure entry instructions. Just let us know what works best for your home and schedule.",
-  },
-  {
-    question: "What form of payment does Simply Maid accept?",
-    answer: "We accept major credit and debit cards.",
-  },
-  {
-    question: "Do I have to provide any supplies for Simply Maid to clean?",
-    answer:
-      "No — our team brings all supplies and equipment, including eco-friendly, family-safe products on request.",
-  },
-  {
-    question: "Do I have to sign a contract?",
-    answer:
-      "No long-term contract is required for recurring service. You can adjust or cancel in line with our cancellation policy.",
-  },
-  {
-    question: "What is the cancellation policy?",
-    answer:
-      "We ask for at least 24 hours' notice to cancel or reschedule. Late cancellations or missed access may incur a fee — see our Terms & Conditions for details, or call 918-770-6346 with any questions.",
-  },
-];
+export default async function FaqsPage() {
+  const faqItems = await getFaqItems();
 
-export default function FaqsPage() {
   return (
     <div>
       <section className="mx-auto max-w-3xl px-6 py-16 text-center lg:py-24">
@@ -71,7 +34,14 @@ export default function FaqsPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-3xl px-6 py-16 lg:py-20">
-          <FaqAccordion items={FAQS} />
+          {faqItems.length > 0 ? (
+            <FaqAccordion items={faqItems.map(({ question, answer }) => ({ question, answer }))} />
+          ) : (
+            <p className="text-center text-ink/60">
+              FAQs are managed in the CMS &mdash; add FAQ items in Sanity Studio to
+              feature them here.
+            </p>
+          )}
         </div>
       </section>
     </div>
