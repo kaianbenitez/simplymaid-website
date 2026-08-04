@@ -11,6 +11,7 @@ const BENEFITS = [
   "No working nights or weekends",
   "Training & support provided",
   "Performance bonuses",
+  "Holidays off",
   "Competitive pay",
   "Full-time and part-time positions",
   "A job that helps you grow",
@@ -37,7 +38,9 @@ export default function CareersPage() {
         </p>
         <div className="mt-8">
           <a
-            href="mailto:Sparkle@simplymaid.co?subject=Join the Simply Maid Team"
+            href="https://go.simplymaid.co/Application"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-base font-semibold text-cloud transition-colors hover:bg-rinse"
           >
             Join Today
