@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "motion/react";
 
 const TRUST_POINTS = [
   "Trusted by Bartlesville and Metro Tulsa homeowners",
@@ -11,23 +14,41 @@ export function TrustSection() {
   return (
     <section className="bg-white">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-24">
-        <div className="relative aspect-4/3 overflow-hidden rounded-2xl">
-          <Image
-            src="/photos/cleaning-made-simple.webp"
-            alt="The Simply Maid team celebrating by the lake"
-            fill
-            className="object-cover"
-            sizes="(min-width: 1024px) 42vw, 90vw"
-          />
-        </div>
+        <motion.div
+          initial={{ opacity: 0, x: -24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+          className="relative"
+        >
+          <div className="relative aspect-4/3 overflow-hidden rounded-2xl">
+            <Image
+              src="/photos/cleaning-made-simple.webp"
+              alt="The Simply Maid team celebrating by the lake"
+              fill
+              className="object-cover"
+              sizes="(min-width: 1024px) 42vw, 90vw"
+            />
+          </div>
+          <div className="absolute -bottom-6 -right-6 flex items-center gap-3 rounded-2xl bg-rinse px-5 py-4 shadow-xl shadow-ink/20 sm:-right-10">
+            <span className="font-display text-3xl text-ink">5.0★</span>
+            <span className="text-sm leading-tight text-ink/70">
+              Rated on Google
+              <br />
+              by local homeowners
+            </span>
+          </div>
+        </motion.div>
 
-        <div>
-          <p className="text-sm font-semibold tracking-wide text-rinse uppercase">
-            Why Homeowners Trust Simply Maid
-          </p>
-          <h2 className="mt-3 font-display text-4xl text-ink">
-            Best Maid Service in Bartlesville, OK since 2019 — now serving
-            Tulsa too
+        <motion.div
+          initial={{ opacity: 0, x: 24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+        >
+          <h2 className="font-display text-4xl text-ink">
+            Best maid service in Bartlesville, OK since 2015 —{" "}
+            <span className="text-rinse">now serving Tulsa too</span>
           </h2>
           <p className="mt-4 text-ink/70">
             Improve your home&rsquo;s comfort, health, and appearance with a
@@ -36,14 +57,21 @@ export function TrustSection() {
           </p>
 
           <ul className="mt-6 space-y-3">
-            {TRUST_POINTS.map((point) => (
-              <li key={point} className="flex items-start gap-3">
+            {TRUST_POINTS.map((point, index) => (
+              <motion.li
+                key={point}
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.4, delay: 0.2 + index * 0.08 }}
+                className="flex items-start gap-3"
+              >
                 <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-fresh" />
                 <span className="text-ink/80">{point}</span>
-              </li>
+              </motion.li>
             ))}
           </ul>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

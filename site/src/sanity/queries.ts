@@ -118,6 +118,21 @@ export async function getFaqItems(): Promise<FaqItem[]> {
   );
 }
 
+export type Testimonial = {
+  _id: string;
+  authorName: string;
+  location?: string;
+  rating?: number;
+  quote: string;
+  source?: string;
+};
+
+export async function getTestimonials(): Promise<Testimonial[]> {
+  return client.fetch(
+    `*[_type == "testimonial"] | order(_createdAt desc){ _id, authorName, location, rating, quote, source }`
+  );
+}
+
 export async function getServiceBySlug(slug: string): Promise<Service | null> {
   return client.fetch(
     `*[_type == "service" && slug.current == $slug][0] ${SERVICE_PROJECTION}`,

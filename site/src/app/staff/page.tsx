@@ -24,7 +24,7 @@ export default async function StaffPage() {
             alt="The Simply Maid cleaning technicians"
             fill
             className="object-cover"
-            priority
+            preload
           />
           <div className="absolute inset-0 bg-ink/40" />
           <h1 className="absolute inset-0 flex items-center justify-center text-center font-display text-4xl text-cloud sm:text-5xl">

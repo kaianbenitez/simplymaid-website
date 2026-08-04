@@ -1,11 +1,14 @@
+"use client";
+
 import Link from "next/link";
+import { motion } from "motion/react";
 import { FaqAccordion } from "@/components/faq-accordion";
 
 const FAQS = [
   {
     question: "What areas do you serve in Metro Tulsa and Bartlesville?",
     answer:
-      "We serve Tulsa, Bartlesville, Owasso, Skiatook, Collinsville, Barnsdall, Copan, Dewey, Nowata, Ochelata, Oologah, and Ramona.",
+      "From our Tulsa office, we serve Tulsa, Bixby, Broken Arrow, Collinsville, Glenpool, Jenks, Owasso, Skiatook, and Sperry. From our Bartlesville office, we serve Bartlesville, Avant, Barnsdall, Bowring, Copan, Delaware, Dewey, Nowata, Ochelata, Oologah, Ramona, Talala, Vera, and Wann.",
   },
   {
     question: "What is included in a standard residential cleaning service?",
@@ -28,16 +31,25 @@ export function FaqTeaser() {
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-3xl px-6 py-16 lg:py-24">
-        <p className="text-center text-sm font-semibold tracking-wide text-rinse uppercase">
-          Common Questions
-        </p>
-        <h2 className="mt-3 text-center font-display text-4xl text-ink">
+        <motion.h2
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.5 }}
+          className="text-center font-display text-4xl text-ink"
+        >
           Got questions? We&rsquo;ve got answers.
-        </h2>
+        </motion.h2>
 
-        <div className="mt-10">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="mt-10"
+        >
           <FaqAccordion items={FAQS} />
-        </div>
+        </motion.div>
 
         <div className="mt-8 text-center">
           <Link

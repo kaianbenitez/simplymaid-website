@@ -1,25 +1,66 @@
+"use client";
+
 import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import { QuoteButton } from "@/components/quote-button";
+import { AnimatedStat } from "@/components/home/animated-stat";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
+  const reduceMotion = useReducedMotion();
+
+  const rise = (delay: number) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 18 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.6, delay, ease: EASE },
+        };
+
   return (
     <section className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-24">
+      <div
+        aria-hidden="true"
+        className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-fresh/25 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute top-40 -left-24 h-72 w-72 rounded-full bg-rinse/15 blur-3xl"
+      />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-24">
         <div>
-          <p className="text-sm font-semibold tracking-wide text-rinse uppercase">
-            Tulsa &amp; Bartlesville&rsquo;s Trusted Cleaning Team
-          </p>
-          <h1 className="mt-4 font-display text-5xl leading-[1.05] text-ink sm:text-6xl">
+          <motion.span
+            {...rise(0)}
+            className="inline-flex items-center gap-2 rounded-full bg-rinse px-4 py-1.5 text-sm font-semibold text-ink"
+          >
+            <span className="h-2 w-2 rounded-full bg-white" />
+            Serving Tulsa &amp; Bartlesville, OK
+          </motion.span>
+
+          <motion.h1
+            {...rise(0.08)}
+            className="mt-5 text-balance font-display text-5xl leading-[1.03] text-ink sm:text-6xl lg:text-[4.5rem]"
+          >
             Come home to clean, every time.
-          </h1>
-          <p className="mt-6 max-w-lg text-lg text-ink/70">
+          </motion.h1>
+
+          <motion.p
+            {...rise(0.16)}
+            className="mt-6 max-w-lg text-lg text-ink/70"
+          >
             Simply Maid was founded in October 2015 by Stephanie Ramsey — a
             wife, mother, and country girl on a mission to make life easier
             for busy families. We handle the chores so you can spend more
             time with the people you love.
-          </p>
+          </motion.p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <motion.div
+            {...rise(0.24)}
+            className="mt-8 flex flex-wrap items-center gap-4"
+          >
             <QuoteButton />
             <a
               href="tel:+19187706346"
@@ -27,28 +68,24 @@ export function Hero() {
             >
               Call 918-770-6346
             </a>
-          </div>
+          </motion.div>
 
-          <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-slate/20 pt-6 text-sm">
-            <div>
-              <dt className="sr-only">Google rating</dt>
-              <dd className="font-display text-2xl text-ink">5.0★</dd>
-              <dd className="text-slate">Rated on Google</dd>
-            </div>
-            <div>
-              <dt className="sr-only">Founded</dt>
-              <dd className="font-display text-2xl text-ink">2015</dd>
-              <dd className="text-slate">Founded &amp; local</dd>
-            </div>
-            <div>
-              <dt className="sr-only">Team screening</dt>
-              <dd className="font-display text-2xl text-ink">100%</dd>
-              <dd className="text-slate">Background-checked</dd>
-            </div>
-          </dl>
+          <motion.dl
+            {...rise(0.32)}
+            className="mt-10 grid grid-cols-3 gap-6 border-t border-slate/20 pt-6 text-sm"
+          >
+            <AnimatedStat value={5} decimals={1} suffix="★" label="Rated on Google" />
+            <AnimatedStat value={2015} label="Founded & local" />
+            <AnimatedStat value={100} suffix="%" label="Background-checked" />
+          </motion.dl>
         </div>
 
-        <div className="relative">
+        <motion.div
+          initial={reduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
+          animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="relative"
+        >
           <div
             className="relative aspect-4/3 overflow-hidden rounded-[2rem]"
             style={{ clipPath: "polygon(0 0, 100% 0, 100% 92%, 0% 100%)" }}
@@ -57,7 +94,7 @@ export function Hero() {
               src="/photos/team-hero.webp"
               alt="The Simply Maid cleaning team"
               fill
-              priority
+              preload
               className="object-cover"
               sizes="(min-width: 1024px) 42vw, 90vw"
             />
@@ -69,9 +106,26 @@ export function Hero() {
                 "linear-gradient(90deg, var(--color-rinse), var(--color-fresh), var(--color-sunlit))",
             }}
           />
-          <span className="absolute -top-4 -left-4 h-8 w-8 rounded-full bg-sunlit/80 blur-[1px]" />
-          <span className="absolute top-16 -right-3 h-4 w-4 rounded-full bg-fresh/80" />
-        </div>
+
+          <motion.div
+            {...rise(0.4)}
+            className="absolute -bottom-8 -left-6 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-xl shadow-ink/15 sm:-left-10"
+          >
+            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-cloud">
+              <Image
+                src="/photos/founder-stephanie.webp"
+                alt="Stephanie Ramsey, founder of Simply Maid"
+                fill
+                className="object-cover"
+                sizes="56px"
+              />
+            </div>
+            <div className="text-sm">
+              <p className="font-semibold text-ink">Stephanie Ramsey</p>
+              <p className="text-slate">Founder, Simply Maid</p>
+            </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

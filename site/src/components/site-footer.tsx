@@ -4,16 +4,27 @@ import Link from "next/link";
 const SERVICE_AREAS = [
   "Tulsa, OK",
   "Bartlesville, OK",
+  "Bixby, OK",
+  "Broken Arrow, OK",
+  "Collinsville, OK",
+  "Glenpool, OK",
+  "Jenks, OK",
   "Owasso, OK",
   "Skiatook, OK",
-  "Collinsville, OK",
+  "Sperry, OK",
+  "Avant, OK",
   "Barnsdall, OK",
+  "Bowring, OK",
   "Copan, OK",
+  "Delaware, OK",
   "Dewey, OK",
   "Nowata, OK",
   "Ochelata, OK",
   "Oologah, OK",
   "Ramona, OK",
+  "Talala, OK",
+  "Vera, OK",
+  "Wann, OK",
 ];
 
 const COMPANY_LINKS = [

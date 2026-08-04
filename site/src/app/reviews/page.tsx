@@ -1,29 +1,13 @@
 import type { Metadata } from "next";
 import { QuoteButton } from "@/components/quote-button";
 import { ServiceAreaChips } from "@/components/service-area-chips";
-import { getCities } from "@/sanity/queries";
-import { client } from "@/sanity/client";
+import { getCities, getTestimonials } from "@/sanity/queries";
 
 export const metadata: Metadata = {
   title: "Customer Reviews | Simply Maid Cleaning Services OK",
   description:
     "Simply Maid is rated 5.0 stars on Google by homeowners and businesses across Tulsa and Bartlesville, OK.",
 };
-
-type Testimonial = {
-  _id: string;
-  authorName: string;
-  location?: string;
-  rating?: number;
-  quote: string;
-  source?: string;
-};
-
-async function getTestimonials(): Promise<Testimonial[]> {
-  return client.fetch(
-    `*[_type == "testimonial"] | order(_createdAt desc){ _id, authorName, location, rating, quote, source }`
-  );
-}
 
 export default async function ReviewsPage() {
   const [cities, testimonials] = await Promise.all([
