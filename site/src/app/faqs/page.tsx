@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 import { QuoteButton } from "@/components/quote-button";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { getFaqItems } from "@/sanity/queries";
 
 export const metadata: Metadata = {
+  alternates: { canonical: siteUrl("/faqs") },
   title: "Frequently Asked Questions | Simply Maid Cleaning",
   description:
     "Answers to common questions about Simply Maid's cleaning services, scheduling, payment, and policies.",
@@ -11,9 +13,19 @@ export const metadata: Metadata = {
 
 export default async function FaqsPage() {
   const faqItems = await getFaqItems();
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
 
   return (
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
       <section className="mx-auto max-w-3xl px-6 py-16 text-center lg:py-24">
         <h1 className="text-balance font-display text-5xl text-ink">
           Got questions? We&rsquo;ve got answers.

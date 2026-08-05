@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 import { GhlFormEmbed } from "@/components/ghl-form-embed";
 
 export const metadata: Metadata = {
+  alternates: { canonical: siteUrl("/reschedule") },
   title: "Reschedule Cleaning Services | Simply Maid",
   description:
     "Reschedule or skip a Simply Maid cleaning appointment. Review our schedule change policy before submitting a request.",

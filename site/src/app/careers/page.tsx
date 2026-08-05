@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: siteUrl("/careers") },
   title: "Careers at Simply Maid | Join Our Cleaning Team",
   description:
     "Flexible hours, paid training, and competitive pay — join the Simply Maid cleaning team in Tulsa or Bartlesville, OK.",

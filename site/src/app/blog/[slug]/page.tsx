@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PortableText } from "@portabletext/react";
 import { getPosts, getPostBySlug } from "@/sanity/queries";
 import { urlForImage } from "@/sanity/image";
+import { siteUrl } from "@/lib/site-url";
 
 export async function generateStaticParams() {
   const posts = await getPosts();
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.seoTitle || `${post.title} | Simply Maid Blog`,
     description: post.seoDescription || post.excerpt,
+    alternates: { canonical: siteUrl(`/blog/${slug}`) },
   };
 }
 

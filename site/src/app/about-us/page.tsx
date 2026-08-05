@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 import Image from "next/image";
 import { QuoteButton } from "@/components/quote-button";
 import { ServiceAreaChips } from "@/components/service-area-chips";
 import { getCities } from "@/sanity/queries";
 
 export const metadata: Metadata = {
+  alternates: { canonical: siteUrl("/about-us") },
   title: "About Us | Simply Maid Trusted Cleaning Services",
   description:
     "Founded in October 2015 by Stephanie Ramsey, Simply Maid is Bartlesville and Tulsa's go-to residential and small-office cleaning service.",

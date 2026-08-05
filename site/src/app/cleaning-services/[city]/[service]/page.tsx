@@ -5,6 +5,7 @@ import { QuoteButton } from "@/components/quote-button";
 import { TrustBar } from "@/components/trust-bar";
 import { ServiceAreaChips } from "@/components/service-area-chips";
 import { FaqAccordion } from "@/components/faq-accordion";
+import { siteUrl } from "@/lib/site-url";
 import {
   getCities,
   getCityBySlug,
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     service.seoDescriptionTemplate?.replace("{city}", city.name) ||
     `${service.name} in ${city.name}, ${city.state} from Simply Maid — background-checked technicians, eco-friendly products, and flexible scheduling.`;
 
-  return { title, description };
+  return { title, description, alternates: { canonical: siteUrl(`/cleaning-services/${city.slug}/${service.slug}`) } };
 }
 
 export default async function CityServicePage({ params }: Props) {
@@ -51,6 +52,24 @@ export default async function CityServicePage({ params }: Props) {
   ]);
 
   if (!city || !service) notFound();
+
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: service.name,
+    areaServed: { "@type": "City", name: city.name },
+    provider: { "@type": "HomeAndConstructionBusiness", name: "Simply Maid" },
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Cleaning Services", item: siteUrl("/cleaning-services") },
+      { "@type": "ListItem", position: 3, name: city.name, item: siteUrl(`/cleaning-services/${city.slug}`) },
+      { "@type": "ListItem", position: 4, name: service.name, item: siteUrl(`/cleaning-services/${city.slug}/${service.slug}`) },
+    ],
+  };
 
   const title =
     override?.overrideTitle || `${service.name} in ${city.name}, ${city.state}`;
@@ -80,6 +99,8 @@ export default async function CityServicePage({ params }: Props) {
 
   return (
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }} />
       <section className="mx-auto max-w-6xl px-6 py-16 lg:py-24">
         <h1 className="max-w-3xl font-display text-5xl leading-[0.95] text-balance text-ink sm:text-6xl">
           {title}

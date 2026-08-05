@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 import { TrustBar } from "@/components/trust-bar";
 import { ServiceAreaChips } from "@/components/service-area-chips";
 import { GhlFormEmbed } from "@/components/ghl-form-embed";
 import { getCities } from "@/sanity/queries";
 
 export const metadata: Metadata = {
+  alternates: { canonical: siteUrl("/detailed-quote") },
   title: "Get a Detailed Quote | Simply Maid Cleaning Services",
   description:
     "Request a fast, free home or office cleaning quote from Simply Maid — serving Tulsa, Bartlesville, and surrounding Northeast Oklahoma towns.",

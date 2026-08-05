@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 import { QuoteButton } from "@/components/quote-button";
 import { ServiceAreaChips } from "@/components/service-area-chips";
 import { getCities, getTestimonials } from "@/sanity/queries";
 
 export const metadata: Metadata = {
+  alternates: { canonical: siteUrl("/reviews") },
   title: "Customer Reviews | Simply Maid Cleaning Services OK",
   description: "Simply Maid is rated 5.0 stars on Google by homeowners and businesses across Tulsa and Bartlesville, OK.",
 };

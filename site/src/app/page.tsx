@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
+
+export const metadata: Metadata = { alternates: { canonical: siteUrl("/") } };
 import { Hero } from "@/components/home/hero";
 import { FeatureServices } from "@/components/home/feature-services";
 import { TrustSection } from "@/components/home/trust-section";

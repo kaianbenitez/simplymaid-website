@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 import Image from "next/image";
 
 export const metadata: Metadata = {
+  alternates: { canonical: siteUrl("/cleaning-for-a-reason") },
   title: "Cleaning For A Reason | Simply Maid Cares",
   description: "Simply Maid partners with Cleaning for a Reason to provide complimentary house cleaning to cancer patients in the Bartlesville, OK area.",
 };

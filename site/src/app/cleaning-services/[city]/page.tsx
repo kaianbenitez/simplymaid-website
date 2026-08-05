@@ -5,6 +5,7 @@ import { QuoteButton } from "@/components/quote-button";
 import { TrustBar } from "@/components/trust-bar";
 import { ServiceAreaChips } from "@/components/service-area-chips";
 import { FaqAccordion } from "@/components/faq-accordion";
+import { siteUrl } from "@/lib/site-url";
 import { getCities, getCityBySlug, getServices } from "@/sanity/queries";
 
 export async function generateStaticParams() {
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!city) return {};
 
   return {
+    alternates: { canonical: siteUrl(`/cleaning-services/${city.slug}`) },
     title:
       city.seoTitle || `House Cleaning Services in ${city.name}, ${city.state} | Simply Maid`,
     description:
@@ -37,6 +39,23 @@ export default async function CityPage({ params }: Props) {
   ]);
 
   if (!city) notFound();
+
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "House Cleaning",
+    areaServed: { "@type": "City", name: city.name },
+    provider: { "@type": "HomeAndConstructionBusiness", name: "Simply Maid" },
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Cleaning Services", item: siteUrl("/cleaning-services") },
+      { "@type": "ListItem", position: 3, name: city.name, item: siteUrl(`/cleaning-services/${city.slug}`) },
+    ],
+  };
 
   const faqs = [
     {
@@ -58,6 +77,8 @@ export default async function CityPage({ params }: Props) {
 
   return (
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }} />
       <section className="mx-auto max-w-6xl px-6 py-16 lg:py-24">
         <h1 className="max-w-3xl font-display text-5xl leading-[0.95] text-balance text-ink sm:text-6xl">
           {city.name} House Cleaning, Right on Schedule

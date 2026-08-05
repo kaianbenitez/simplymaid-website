@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
+  alternates: { canonical: siteUrl("/privacy-policy") },
   title: "Privacy Policy | Simply Maid Cleaning Services",
   description: "How Simply Maid LLC collects, uses, and protects your personal information.",
 };

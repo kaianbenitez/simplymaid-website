@@ -1,0 +1,31 @@
+# Simply Maid
+
+Simply Maid is a residential and commercial cleaning company serving Tulsa, Bartlesville, and Northeast Oklahoma.
+
+Founded in 2015 by Stephanie Ramsey, Simply Maid provides reliable home, small-office, recurring, deep-cleaning, and move-in/move-out cleaning services.
+
+## Service area
+
+Tulsa and Bartlesville, Oklahoma, plus surrounding Northeast Oklahoma communities.
+
+## Services
+
+- Residential house cleaning
+- Commercial and small-office cleaning
+- Recurring weekly, bi-weekly, and monthly cleaning
+- Deep cleaning
+- Move-in and move-out cleaning
+
+## Contact and hours
+
+- Phone: 918-770-6346
+- Email: Sparkle@simplymaid.co
+- Hours: Monday - Friday, 9am - 5pm
+
+## Key pages
+
+- https://simplymaid-website.vercel.app/
+- https://simplymaid-website.vercel.app/cleaning-services
+- https://simplymaid-website.vercel.app/detailed-quote
+- https://simplymaid-website.vercel.app/about-us
+- https://simplymaid-website.vercel.app/faqs

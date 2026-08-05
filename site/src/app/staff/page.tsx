@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 import Image from "next/image";
 import { QuoteButton } from "@/components/quote-button";
 import { urlForImage } from "@/sanity/image";
 import { getStaffMembers } from "@/sanity/queries";
 
 export const metadata: Metadata = {
+  alternates: { canonical: siteUrl("/staff") },
   title: "Cleaning Technicians | Meet the Simply Maid Team",
   description: "Meet the Simply Maid team — carefully selected, fully trained, and committed to delivering the highest standard of cleaning.",
 };

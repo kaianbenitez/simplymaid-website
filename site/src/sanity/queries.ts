@@ -118,6 +118,10 @@ export async function getFaqItems(): Promise<FaqItem[]> {
   );
 }
 
+export type SiteSettings = { title?: string; logo?: SanityImageSource; phone?: string; email?: string; address?: unknown; socialLinks?: unknown; };
+
+export async function getSiteSettings(): Promise<SiteSettings | null> { return client.fetch(`*[_type == "siteSettings"][0]{ title, logo, phone, email, address, socialLinks }`); }
+
 export type Testimonial = {
   _id: string;
   authorName: string;

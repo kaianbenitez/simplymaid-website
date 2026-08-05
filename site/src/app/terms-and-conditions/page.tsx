@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
+  alternates: { canonical: siteUrl("/terms-and-conditions") },
   title: "Terms and Conditions | Simply Maid Cleaning",
   description: "Terms and conditions governing Simply Maid LLC's cleaning services.",
 };
