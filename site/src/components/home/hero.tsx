@@ -20,14 +20,14 @@ export function Hero() {
         };
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden bg-gradient-to-br from-rinse/10 via-cloud to-fresh/15">
       <div
         aria-hidden="true"
-        className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-fresh/25 blur-3xl"
+        className="absolute -top-36 -right-36 h-[30rem] w-[30rem] rounded-full bg-fresh/30 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="absolute top-40 -left-24 h-72 w-72 rounded-full bg-rinse/15 blur-3xl"
+        className="absolute top-32 -left-28 h-96 w-96 rounded-full bg-rinse/20 blur-3xl"
       />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-24">
@@ -61,7 +61,7 @@ export function Hero() {
             {...rise(0.24)}
             className="mt-8 flex flex-wrap items-center gap-4"
           >
-            <QuoteButton />
+            <QuoteButton size="lg" />
             <a
               href="tel:+19187706346"
               className="text-base font-semibold text-ink underline decoration-fresh decoration-2 underline-offset-4 hover:text-rinse"
@@ -70,8 +70,26 @@ export function Hero() {
             </a>
           </motion.div>
 
-          <motion.dl
+          <motion.ul
             {...rise(0.32)}
+            className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-ink/80"
+          >
+            {[
+              "Free, no-obligation quote",
+              "No long-term contracts",
+              "Same-week openings",
+            ].map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <span aria-hidden="true" className="text-fresh">
+                  {"\u2713"}
+                </span>
+                {item}
+              </li>
+            ))}
+          </motion.ul>
+
+          <motion.dl
+            {...rise(0.4)}
             className="mt-10 grid grid-cols-3 gap-6 border-t border-slate/20 pt-6 text-sm"
           >
             <AnimatedStat value={5} decimals={1} suffix="★" label="Rated on Google" />

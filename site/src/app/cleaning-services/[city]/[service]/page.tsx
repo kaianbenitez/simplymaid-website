@@ -81,13 +81,10 @@ export default async function CityServicePage({ params }: Props) {
   return (
     <div>
       <section className="mx-auto max-w-6xl px-6 py-16 lg:py-24">
-        <p className="text-sm font-semibold tracking-wide text-rinse uppercase">
-          {city.name} {service.name}
-        </p>
-        <h1 className="mt-3 max-w-3xl font-display text-5xl text-ink">
+        <h1 className="max-w-3xl font-display text-5xl leading-[0.95] text-balance text-ink sm:text-6xl">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-ink/70">{intro}</p>
+        <p className="mt-5 max-w-2xl text-pretty text-ink/70">{intro}</p>
         <div className="mt-6">
           <QuoteButton />
         </div>
@@ -96,14 +93,14 @@ export default async function CityServicePage({ params }: Props) {
       {service.highlights && service.highlights.length > 0 && (
         <section className="bg-white">
           <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
-            <h2 className="font-display text-3xl text-ink">
+            <h2 className="font-display text-3xl text-balance text-ink sm:text-4xl">
               What&rsquo;s Included
             </h2>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {service.highlights.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-xl border border-slate/15 p-4"
+                  className="flex items-start gap-3 rounded-2xl bg-cloud p-4 ring-1 ring-slate/10 transition-shadow hover:ring-rinse/30 hover:shadow-lg"
                 >
                   <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-rinse" />
                   <span className="text-sm text-ink/80">{item}</span>
@@ -116,7 +113,7 @@ export default async function CityServicePage({ params }: Props) {
 
       {otherServices.length > 0 && (
         <section className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
-          <h2 className="font-display text-3xl text-ink">
+          <h2 className="font-display text-3xl text-balance text-ink sm:text-4xl">
             More Ways We Help in {city.name}
           </h2>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -124,7 +121,7 @@ export default async function CityServicePage({ params }: Props) {
               <Link
                 key={s.slug}
                 href={`/cleaning-services/${city.slug}/${s.slug}`}
-                className="rounded-full border border-slate/25 bg-white px-4 py-2 text-sm font-medium text-ink/80 hover:border-rinse hover:text-rinse"
+                className="rounded-full border border-slate/25 bg-white px-4 py-2 text-sm font-medium text-ink/80 transition-colors hover:border-rinse hover:text-rinse focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rinse"
               >
                 {s.name}
               </Link>
@@ -135,7 +132,7 @@ export default async function CityServicePage({ params }: Props) {
 
       <section className="bg-white">
         <div className="mx-auto max-w-3xl px-6 py-16 lg:py-20">
-          <h2 className="text-center font-display text-3xl text-ink">
+          <h2 className="text-center font-display text-3xl text-balance text-ink sm:text-4xl">
             Trusted in {city.name} and Northeast Oklahoma
           </h2>
           <div className="mt-8">
@@ -145,17 +142,19 @@ export default async function CityServicePage({ params }: Props) {
       </section>
 
       <section className="mx-auto max-w-3xl px-6 py-16 lg:py-20">
-        <h2 className="font-display text-3xl text-ink">FAQs</h2>
+        <h2 className="font-display text-3xl text-balance text-ink sm:text-4xl">
+          Questions about {service.name.toLowerCase()}?
+        </h2>
         <div className="mt-6">
           <FaqAccordion items={faqs} />
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-20 text-center">
-        <p className="text-sm font-semibold tracking-wide text-rinse uppercase">
-          Other Service Areas
-        </p>
-        <div className="mt-6">
+        <h2 className="font-display text-3xl text-balance text-ink sm:text-4xl">
+          Serving more of Northeast Oklahoma
+        </h2>
+        <div className="mt-7">
           <ServiceAreaChips cities={allCities} activeSlug={city.slug} />
         </div>
       </section>

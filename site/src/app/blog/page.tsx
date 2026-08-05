@@ -15,10 +15,7 @@ export default async function BlogIndexPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 lg:py-24">
-      <p className="text-sm font-semibold tracking-wide text-rinse uppercase">
-        Blog
-      </p>
-      <h1 className="mt-3 font-display text-5xl text-ink">
+      <h1 className="font-display text-5xl text-ink">
         Cleaning Tips &amp; Insights
       </h1>
 
@@ -28,7 +25,7 @@ export default async function BlogIndexPage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group block overflow-hidden rounded-2xl border border-slate/15 bg-white"
+              className="group block overflow-hidden rounded-2xl bg-white ring-1 ring-slate/10 transition-shadow hover:ring-rinse/30 hover:shadow-lg"
             >
               {post.mainImage ? (
                 <div className="relative aspect-video">

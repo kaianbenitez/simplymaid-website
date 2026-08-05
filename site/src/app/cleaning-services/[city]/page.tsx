@@ -59,13 +59,10 @@ export default async function CityPage({ params }: Props) {
   return (
     <div>
       <section className="mx-auto max-w-6xl px-6 py-16 lg:py-24">
-        <p className="text-sm font-semibold tracking-wide text-rinse uppercase">
-          House Cleaning Services in {city.name}, {city.state}
-        </p>
-        <h1 className="mt-3 max-w-3xl font-display text-5xl text-ink">
+        <h1 className="max-w-3xl font-display text-5xl leading-[0.95] text-balance text-ink sm:text-6xl">
           {city.name} House Cleaning, Right on Schedule
         </h1>
-        <p className="mt-4 max-w-2xl text-ink/70">
+        <p className="mt-5 max-w-2xl text-pretty text-ink/70">
           {city.intro ||
             `Let Simply Maid take the stress out of keeping your home or office clean in ${city.name}. We build a custom cleaning plan around your space, lifestyle, and schedule — whether it's a one-time deep clean or recurring service.`}
         </p>
@@ -77,7 +74,7 @@ export default async function CityPage({ params }: Props) {
       {services.length > 0 && (
         <section className="bg-white">
           <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
-            <h2 className="font-display text-3xl text-ink">
+            <h2 className="font-display text-3xl text-balance text-ink sm:text-4xl">
               What We Offer in {city.name}
             </h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -85,7 +82,7 @@ export default async function CityPage({ params }: Props) {
                 <Link
                   key={service.slug}
                   href={`/cleaning-services/${city.slug}/${service.slug}`}
-                  className="rounded-xl border border-slate/15 p-5 transition-colors hover:border-rinse"
+                  className="group rounded-2xl bg-cloud p-5 ring-1 ring-slate/10 transition-shadow hover:ring-rinse/30 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-rinse focus-visible:ring-offset-2"
                 >
                   <h3 className="font-medium text-ink">{service.name}</h3>
                   {service.description && (
@@ -93,7 +90,7 @@ export default async function CityPage({ params }: Props) {
                       {service.description}
                     </p>
                   )}
-                  <span className="mt-3 inline-block text-sm font-semibold text-rinse">
+                  <span className="mt-3 inline-block text-sm font-semibold text-rinse transition-colors group-hover:text-ink">
                     Explore more →
                   </span>
                 </Link>
@@ -104,17 +101,17 @@ export default async function CityPage({ params }: Props) {
       )}
 
       <section className="mx-auto max-w-6xl px-6 py-16 text-center lg:py-20">
-        <p className="text-sm font-semibold tracking-wide text-rinse uppercase">
-          Other Areas We Serve
-        </p>
-        <div className="mt-6">
+        <h2 className="font-display text-3xl text-balance text-ink sm:text-4xl">
+          Find Simply Maid in another city
+        </h2>
+        <div className="mt-7">
           <ServiceAreaChips cities={allCities} activeSlug={city.slug} />
         </div>
       </section>
 
       <section className="bg-white">
         <div className="mx-auto max-w-3xl px-6 py-16 lg:py-20">
-          <h2 className="text-center font-display text-3xl text-ink">
+          <h2 className="text-center font-display text-3xl text-balance text-ink sm:text-4xl">
             Trusted Cleaning Services in {city.name} and Northeast Oklahoma
           </h2>
           <div className="mt-8">
@@ -124,7 +121,9 @@ export default async function CityPage({ params }: Props) {
       </section>
 
       <section className="mx-auto max-w-3xl px-6 py-16 lg:py-20">
-        <h2 className="font-display text-3xl text-ink">FAQs</h2>
+        <h2 className="font-display text-3xl text-balance text-ink sm:text-4xl">
+          Questions about cleaning in {city.name}?
+        </h2>
         <div className="mt-6">
           <FaqAccordion items={faqs} />
         </div>

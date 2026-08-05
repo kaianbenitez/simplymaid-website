@@ -10,6 +10,10 @@ export function CtaBand() {
         aria-hidden="true"
         className="absolute top-1/2 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sunlit/30 blur-3xl"
       />
+      <div
+        aria-hidden="true"
+        className="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-rinse/40 blur-3xl"
+      />
 
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -28,7 +32,7 @@ export function CtaBand() {
           trusted cleaning team — rated 5.0★ on Google.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
-          <QuoteButton variant="dark" />
+          <QuoteButton variant="onGreen" size="lg" />
           <a
             href="tel:+19187706346"
             className="text-base font-semibold text-ink underline decoration-rinse decoration-2 underline-offset-4 hover:decoration-ink"
@@ -36,6 +40,9 @@ export function CtaBand() {
             Call 918-770-6346
           </a>
         </div>
+        <p className="mt-5 text-sm font-medium text-ink/70">
+          100% satisfaction guaranteed &mdash; cancel or reschedule anytime.
+        </p>
       </motion.div>
     </section>
   );

@@ -15,10 +15,7 @@ export default async function FaqsPage() {
   return (
     <div>
       <section className="mx-auto max-w-3xl px-6 py-16 text-center lg:py-24">
-        <p className="text-sm font-semibold tracking-wide text-rinse uppercase">
-          Frequently Asked Questions
-        </p>
-        <h1 className="mt-3 font-display text-5xl text-ink">
+        <h1 className="text-balance font-display text-5xl text-ink">
           Got questions? We&rsquo;ve got answers.
         </h1>
         <p className="mt-4 text-ink/70">
@@ -42,6 +39,23 @@ export default async function FaqsPage() {
               feature them here.
             </p>
           )}
+        </div>
+      </section>
+
+      <section className="bg-deep">
+        <div className="mx-auto max-w-3xl px-6 py-16 text-center lg:py-20">
+          <h2 className="text-balance font-display text-4xl text-white sm:text-5xl">
+            Ready for a cleaner home?
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-pretty text-white/75">
+            Get a free quote for the cleaning support that fits your schedule.
+          </p>
+          <div className="mt-8">
+            <QuoteButton size="lg" />
+          </div>
+          <p className="mt-5 text-sm font-medium text-white/70">
+            100% satisfaction guaranteed &mdash; cancel or reschedule anytime.
+          </p>
         </div>
       </section>
     </div>

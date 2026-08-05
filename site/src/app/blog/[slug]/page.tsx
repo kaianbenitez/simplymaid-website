@@ -30,8 +30,9 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-16 lg:py-24">
+      <h1 className="font-display text-4xl text-ink">{post.title}</h1>
       {post.publishedAt && (
-        <p className="text-sm font-semibold tracking-wide text-rinse uppercase">
+        <p className="mt-3 text-sm text-ink/60">
           {new Date(post.publishedAt).toLocaleDateString("en-US", {
             year: "numeric",
             month: "long",
@@ -39,7 +40,6 @@ export default async function BlogPostPage({ params }: Props) {
           })}
         </p>
       )}
-      <h1 className="mt-3 font-display text-4xl text-ink">{post.title}</h1>
 
       {post.mainImage && (
         <div className="relative mt-8 aspect-video overflow-hidden rounded-2xl">
@@ -53,7 +53,7 @@ export default async function BlogPostPage({ params }: Props) {
       )}
 
       {post.body && (
-        <div className="prose-content mt-10 space-y-4 text-ink/80">
+        <div className="mt-10 max-w-[72ch] text-[1.0625rem] leading-8 text-ink/80 [&_a]:font-medium [&_a]:text-rinse [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:leading-tight [&_h2]:text-ink [&_h3]:mt-8 [&_h3]:font-display [&_h3]:text-2xl [&_h3]:leading-tight [&_h3]:text-ink [&_li]:pl-1 [&_ol]:my-6 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_p]:my-6 [&_ul]:my-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
           <PortableText value={post.body} />
         </div>
       )}

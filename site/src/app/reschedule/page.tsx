@@ -10,10 +10,7 @@ export const metadata: Metadata = {
 export default function ReschedulePage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 lg:py-24">
-      <p className="text-center text-sm font-semibold tracking-wide text-rinse uppercase">
-        Reschedule / Skip Form
-      </p>
-      <h1 className="mt-3 text-center font-display text-5xl text-ink">
+      <h1 className="text-balance text-center font-display text-5xl text-ink">
         Reschedule or skip your cleaning service
       </h1>
       <p className="mt-6 text-center text-ink/70">
@@ -27,47 +24,32 @@ export default function ReschedulePage() {
         .
       </p>
 
-      <div className="mt-10 space-y-8 rounded-2xl border border-slate/15 bg-white p-8">
-        <div>
-          <h2 className="font-display text-xl text-ink">
-            Fees for Late Changes and Cancellations
-          </h2>
-          <p className="mt-2 text-sm text-ink/70">
-            As a courtesy, we ask for at least 48 hours&rsquo; notice for any
-            reschedule or cancellation. Changes made with less notice, or a
-            missed appointment due to lack of access, may incur a $50 late
-            cancellation fee. We waive this fee for illness.
-          </p>
-        </div>
-        <div>
-          <h2 className="font-display text-xl text-ink">
-            Rearranging a Recurring Cleaning
-          </h2>
-          <p className="mt-2 text-sm text-ink/70">
-            Recurring clients are free to change the day of an upcoming
-            cleaning for any day before the next scheduled cleaning, except
-            for any applicable late change fees.
-          </p>
-        </div>
-        <div>
-          <h2 className="font-display text-xl text-ink">
-            Skipping a Recurring Cleaning
-          </h2>
-          <ul className="mt-2 space-y-2 text-sm text-ink/70">
-            <li>
-              • If you skip a weekly cleaning, you&rsquo;ll be charged the
-              bi-weekly price on your next appointment.
-            </li>
-            <li>
-              • If you skip a bi-weekly cleaning, you&rsquo;ll be charged
-              the monthly price on your next appointment.
-            </li>
-            <li>
-              • If you skip a monthly cleaning, you&rsquo;ll be charged the
-              first-time cleaning price on your next appointment.
-            </li>
-          </ul>
-        </div>
+      <div className="mt-10 divide-y divide-slate/15 rounded-2xl border border-slate/15 bg-white px-6 sm:px-8">
+        <section className="grid gap-3 py-6 sm:grid-cols-[4rem_1fr] sm:gap-5">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sunlit text-sm font-bold text-ink">48h</span>
+          <div>
+            <h2 className="font-display text-xl text-ink">Fees for Late Changes and Cancellations</h2>
+            <p className="mt-2 text-sm leading-6 text-ink/70">As a courtesy, we ask for at least 48 hours&rsquo; notice for any reschedule or cancellation. Changes made with less notice, or a missed appointment due to lack of access, may incur a $50 late cancellation fee. We waive this fee for illness.</p>
+          </div>
+        </section>
+        <section className="grid gap-3 py-6 sm:grid-cols-[4rem_1fr] sm:gap-5">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-rinse text-lg font-bold text-ink">&harr;</span>
+          <div>
+            <h2 className="font-display text-xl text-ink">Rearranging a Recurring Cleaning</h2>
+            <p className="mt-2 text-sm leading-6 text-ink/70">Recurring clients are free to change the day of an upcoming cleaning for any day before the next scheduled cleaning, except for any applicable late change fees.</p>
+          </div>
+        </section>
+        <section className="grid gap-3 py-6 sm:grid-cols-[4rem_1fr] sm:gap-5">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-fresh text-lg font-bold text-ink">&rarr;</span>
+          <div>
+            <h2 className="font-display text-xl text-ink">Skipping a Recurring Cleaning</h2>
+            <ul className="mt-2 space-y-2 text-sm leading-6 text-ink/70">
+              <li>&bull; If you skip a weekly cleaning, you&rsquo;ll be charged the bi-weekly price on your next appointment.</li>
+              <li>&bull; If you skip a bi-weekly cleaning, you&rsquo;ll be charged the monthly price on your next appointment.</li>
+              <li>&bull; If you skip a monthly cleaning, you&rsquo;ll be charged the first-time cleaning price on your next appointment.</li>
+            </ul>
+          </div>
+        </section>
       </div>
 
       <div className="mt-10 rounded-2xl border border-slate/15 bg-white p-4">

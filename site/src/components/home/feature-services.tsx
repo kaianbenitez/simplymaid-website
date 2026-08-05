@@ -44,7 +44,7 @@ export function FeatureServices() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
-          className="group overflow-hidden rounded-2xl bg-white ring-1 ring-slate/10 lg:col-span-2"
+          className="group overflow-hidden rounded-2xl bg-white ring-1 ring-slate/10 transition-shadow hover:ring-rinse/30 hover:shadow-lg lg:col-span-2"
         >
           <div className="grid h-full sm:grid-cols-2">
             <div className="relative aspect-[4/3] overflow-hidden sm:aspect-auto">
@@ -81,7 +81,7 @@ export function FeatureServices() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="group overflow-hidden rounded-2xl bg-white ring-1 ring-slate/10"
+          className="group overflow-hidden rounded-2xl bg-white ring-1 ring-slate/10 transition-shadow hover:ring-rinse/30 hover:shadow-lg"
         >
           <div className="relative aspect-[4/3] overflow-hidden">
             <Image
@@ -113,7 +113,7 @@ export function FeatureServices() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="group overflow-hidden rounded-2xl bg-white ring-1 ring-slate/10 lg:col-span-3"
+          className="group overflow-hidden rounded-2xl bg-white ring-1 ring-slate/10 transition-shadow hover:ring-rinse/30 hover:shadow-lg lg:col-span-3"
         >
           <div className="grid sm:grid-cols-[1fr_1.2fr] sm:grid-flow-col-dense">
             <div className="flex flex-col justify-center p-6 sm:p-8">
