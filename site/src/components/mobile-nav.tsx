@@ -3,10 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 
+export type NavigationLink = {
+  href: string;
+  label: string;
+  external?: boolean;
+};
+
 export function MobileNav({
   links,
 }: {
-  links: { href: string; label: string }[];
+  links: NavigationLink[];
 }) {
   const [open, setOpen] = useState(false);
 
@@ -37,6 +43,8 @@ export function MobileNav({
               <li key={link.href}>
                 <Link
                   href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
                   onClick={() => setOpen(false)}
                   className="block text-base font-medium text-ink"
                 >

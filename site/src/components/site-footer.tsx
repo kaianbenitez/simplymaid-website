@@ -1,44 +1,50 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { NavigationLink } from "@/components/mobile-nav";
 
 const SERVICE_AREAS = [
-  "Tulsa, OK",
-  "Bartlesville, OK",
-  "Bixby, OK",
-  "Broken Arrow, OK",
-  "Collinsville, OK",
-  "Glenpool, OK",
-  "Jenks, OK",
-  "Owasso, OK",
-  "Skiatook, OK",
-  "Sperry, OK",
-  "Avant, OK",
-  "Barnsdall, OK",
-  "Bowring, OK",
-  "Copan, OK",
-  "Delaware, OK",
-  "Dewey, OK",
-  "Nowata, OK",
-  "Ochelata, OK",
-  "Oologah, OK",
-  "Ramona, OK",
-  "Talala, OK",
-  "Vera, OK",
-  "Wann, OK",
+  { name: "Tulsa, OK", slug: "tulsa-ok" },
+  { name: "Bartlesville, OK", slug: "bartlesville-ok" },
+  { name: "Bixby, OK" },
+  { name: "Broken Arrow, OK" },
+  { name: "Collinsville, OK", slug: "collinsville-ok" },
+  { name: "Glenpool, OK" },
+  { name: "Jenks, OK" },
+  { name: "Owasso, OK", slug: "owasso-ok" },
+  { name: "Skiatook, OK", slug: "skiatook-ok" },
+  { name: "Sperry, OK" },
+  { name: "Avant, OK" },
+  { name: "Barnsdall, OK", slug: "barnsdall-ok" },
+  { name: "Bowring, OK" },
+  { name: "Copan, OK", slug: "copan-ok" },
+  { name: "Delaware, OK" },
+  { name: "Dewey, OK", slug: "dewey-ok" },
+  { name: "Nowata, OK", slug: "nowata-ok" },
+  { name: "Ochelata, OK", slug: "ochelata-ok" },
+  { name: "Oologah, OK", slug: "oologah-ok" },
+  { name: "Ramona, OK", slug: "ramona-ok" },
+  { name: "Talala, OK" },
+  { name: "Vera, OK" },
+  { name: "Wann, OK" },
 ];
 
-const COMPANY_LINKS = [
+const COMPANY_LINKS: NavigationLink[] = [
   { href: "/about-us", label: "About Us" },
   { href: "/staff", label: "Cleaning Technicians" },
   { href: "/careers", label: "Careers" },
   { href: "/reviews", label: "Reviews" },
   { href: "/faqs", label: "FAQs" },
   { href: "/blog", label: "Blog" },
+  {
+    href: "https://squareup.com/gift/BYHMZK3P9568V/order",
+    label: "Gift Cards",
+    external: true,
+  },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-slate/15 bg-ink text-cloud">
+    <footer className="border-t border-slate/15 bg-deep text-cloud">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Image
@@ -59,7 +65,12 @@ export function SiteFooter() {
           <ul className="space-y-2 text-sm text-cloud/80">
             {COMPANY_LINKS.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-cloud">
+                <Link
+                  href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
+                  className="hover:text-cloud"
+                >
                   {link.label}
                 </Link>
               </li>
@@ -72,8 +83,16 @@ export function SiteFooter() {
             Service Areas
           </h3>
           <ul className="space-y-2 text-sm text-cloud/80">
-            {SERVICE_AREAS.map((area) => (
-              <li key={area}>{area}</li>
+            {SERVICE_AREAS.map(({ name, slug }) => (
+              <li key={name}>
+                {slug ? (
+                  <Link href={`/cleaning-services/${slug}`} className="hover:text-cloud">
+                    {name}
+                  </Link>
+                ) : (
+                  name
+                )}
+              </li>
             ))}
           </ul>
         </div>

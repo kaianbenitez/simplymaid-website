@@ -1,14 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { QuoteButton } from "@/components/quote-button";
-import { MobileNav } from "@/components/mobile-nav";
+import { MobileNav, type NavigationLink } from "@/components/mobile-nav";
 
-const NAV_LINKS = [
+const NAV_LINKS: NavigationLink[] = [
   { href: "/cleaning-services", label: "Cleaning Services" },
   { href: "/about-us", label: "About Us" },
   { href: "/staff", label: "Our Team" },
   { href: "/reviews", label: "Reviews" },
   { href: "/blog", label: "Blog" },
+  {
+    href: "https://squareup.com/gift/BYHMZK3P9568V/order",
+    label: "Gift Cards",
+    external: true,
+  },
 ];
 
 export function SiteHeader() {
@@ -31,6 +36,8 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
+              target={link.external ? "_blank" : undefined}
+              rel={link.external ? "noopener noreferrer" : undefined}
               className="text-sm font-medium text-ink/80 transition-colors hover:text-ink"
             >
               {link.label}
