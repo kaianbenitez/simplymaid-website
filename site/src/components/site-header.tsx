@@ -31,14 +31,14 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-7 xl:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               target={link.external ? "_blank" : undefined}
               rel={link.external ? "noopener noreferrer" : undefined}
-              className="text-sm font-medium text-ink/80 transition-colors hover:text-ink"
+              className="whitespace-nowrap text-sm font-medium text-ink/80 transition-colors hover:text-ink"
             >
               {link.label}
             </Link>
@@ -52,8 +52,13 @@ export function SiteHeader() {
           >
             918-770-6346
           </a>
-          <QuoteButton size="sm" />
-          <MobileNav links={NAV_LINKS} />
+          <QuoteButton size="sm">
+            <span className="hidden sm:inline">Get a Free Quote</span>
+            <span className="sm:hidden">Quote</span>
+          </QuoteButton>
+          <div className="shrink-0">
+            <MobileNav links={NAV_LINKS} />
+          </div>
         </div>
       </div>
     </header>

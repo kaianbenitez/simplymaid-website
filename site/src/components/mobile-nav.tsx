@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { QuoteButton } from "@/components/quote-button";
 
 export type NavigationLink = {
   href: string;
@@ -17,13 +18,13 @@ export function MobileNav({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label="Toggle menu"
-        className="flex h-9 w-9 flex-col items-center justify-center gap-1.5"
+        className="flex h-11 w-11 flex-col items-center justify-center gap-1.5"
       >
         <span
           className={`h-0.5 w-6 bg-ink transition-transform ${open ? "translate-y-2 rotate-45" : ""}`}
@@ -61,6 +62,9 @@ export function MobileNav({
               </a>
             </li>
           </ul>
+          <div className="mt-5">
+            <QuoteButton size="md" className="w-full justify-center" onClick={() => setOpen(false)} />
+          </div>
         </nav>
       )}
     </div>
