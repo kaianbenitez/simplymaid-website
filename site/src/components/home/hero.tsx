@@ -44,7 +44,7 @@ export function Hero() {
             {...rise(0.08)}
             className="mt-5 text-balance font-display text-5xl leading-[1.03] text-ink sm:text-6xl lg:text-[4.5rem]"
           >
-            Come home to clean, every time.
+            Come home to a clean home, every time.
           </motion.h1>
 
           <motion.p
